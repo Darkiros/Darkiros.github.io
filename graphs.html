@@ -1,406 +1,111 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta charset="utf-8">
-    <title>Pentest Helper - Vulnerability Graphs Generator</title>
-    <meta content="width=device-width, initial-scale=1.0, shrink-to-fit=no" name="viewport" />
-    <link rel="icon" href="./assets/images/icon.ico" type="image/x-icon" />
-    <script async defer src="https://buttons.github.io/buttons.js"></script>
-
-    <!-- Fonts and icons -->
-    <script src="./assets/js/plugin/webfont/webfont.min.js"></script>
-
-    <!-- Chart JS -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.2.1/dist/chart.umd.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
-
-    <!-- Notify -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/simple-notify@0.5.5/dist/simple-notify.min.css" />
-    <script src="https://cdn.jsdelivr.net/npm/simple-notify@0.5.5/dist/simple-notify.min.js"></script>
-    
-    <script>
-        WebFont.load({
-            google: { families: ["Lato:300,400,700,900"] },
-            custom: {
-                families: [
-                    "Flaticon",
-                    "Font Awesome 5 Solid",
-                    "Font Awesome 5 Regular",
-                    "Font Awesome 5 Brands",
-                    "simple-line-icons",
-                ],
-                urls: ["./assets/css/fonts.min.css"],
-            },
-            active: function () {
-                sessionStorage.fonts = true;
-            },
-        });
-    </script>
-
-    <!-- CSS Files -->
-    <link rel="stylesheet" href="./assets/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="./assets/css/atlantis.min.css" />
-    <link rel="stylesheet" href="./assets/css/graphs.css" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title data-i18n="graphs.docTitle">Graphs generator · Pentest Helper</title>
+  <meta name="description" content="Generate report-ready bar and pie charts of vulnerabilities per severity.">
+  <link rel="icon" href="assets/images/icon.ico">
+  <script>(function () { try { var t = localStorage.getItem('ph-theme'); if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.setAttribute('data-theme', t); } catch (e) {} })();</script>
+  <script src="assets/js/i18n.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="assets/css/app.css">
 </head>
 
-<body data-background-color="dark">
-    <div class="wrapper">
-        <div class="main-header">
-            <!-- Logo Header -->
-            <div class="logo-header" data-background-color="dark2">
-                <a href="./index.html" class="logo">
-                    <img src="./assets/images/logo.png" alt="navbar brand" class="navbar-brand" width="70px" />
-                </a>
-                <button class="navbar-toggler sidenav-toggler ml-auto" type="button" data-toggle="collapse"
-                    data-target="collapse" aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon">
-                        <i class="icon-menu"></i>
-                    </span>
-                </button>
-                <button class="topbar-toggler more">
-                    <i class="icon-options-vertical"></i>
-                </button>
-                <div class="nav-toggle">
-                    <button class="btn btn-toggle toggle-sidebar">
-                        <i class="icon-menu"></i>
-                    </button>
-                </div>
-            </div>
-            <!-- End Logo Header -->
+<body data-page="graphs">
+  <div class="app">
+    <aside class="sidebar" id="sidebar" data-i18n-attr="aria-label:shell.mainNav" aria-label="Main navigation"></aside>
+    <div class="sidebar-backdrop" data-nav-close></div>
 
-            <!-- Navbar Header -->
-            <nav class="navbar navbar-header navbar-expand-lg" data-background-color="dark">
-                <div class="container-fluid">
-                    <div style="margin-left: auto; color: white;">
-                        <h2 class="text-center">Graphs generator</h2>
-                    </div>
-                    <ul class="navbar-nav topbar-nav ml-md-auto align-items-center">
-                        <li class="nav-item hidden-caret">
-                            <a class="github-button" href="https://github.com/Darkiros/Darkiros.github.io"
-                                data-color-scheme="no-preference: dark; light: light; dark: dark;"
-                                data-show-count="true" data-icon="octicon-star" data-size="large"
-                                aria-label="Star Darkiros/Darkiros.github.io on GitHub">
-                                Star
-                            </a>
-                        </li>
-                        <li class="nav-item dropdown hidden-caret">
-                            <a class="dropdown-toggle profile-pic" data-toggle="dropdown" href="#"
-                                aria-expanded="false">
-                                <div class="avatar-sm">
-                                    <img src="./assets/images/Darkiros.jpg" alt="..."
-                                        class="avatar-img rounded-circle" />
-                                </div>
-                            </a>
-                            <ul class="dropdown-menu dropdown-user animated fadeIn">
-                                <div class="dropdown-user-scroll scrollbar-outer">
-                                    <li>
-                                        <div class="user-box">
-                                            <div class="avatar-lg ml-auto mr-auto">
-                                                <img src="./assets/images/Darkiros.jpg" alt="image profile"
-                                                    class="avatar-img rounded" />
-                                            </div>
-                                        </div>
-                                    </li>
-                                    <li>
-                                        <div class="dropdown-divider"></div>
-                                        <a class="dropdown-item" href="https://github.com/Darkiros" target="_blank"
-                                            rel="noopener noreferrer">
-                                            <div class="avatar-sm ml-auto mr-auto">
-                                                <img src="./assets/images/github.png" alt="Github Darkiros"
-                                                    class="avatar-img rounded-circle">
-                                            </div>
-                                        </a>
-                                        <p class="text-center dropdown-header">Made by Darkiros</p>
-                                    </li>
-                                </div>
-                            </ul>
-                        </li>
-                    </ul>
-                </div>
-            </nav>
-            <!-- End Navbar -->
+    <div class="main">
+      <header class="topbar" id="topbar"></header>
+
+      <main class="content">
+        <div class="page-header">
+          <div>
+            <h1 data-i18n="nav.graphs">Graphs generator</h1>
+            <p data-i18n="graphs.lead">Enter the number of findings per severity. Exported images use a white background so they drop straight into a report.</p>
+          </div>
+          <div class="actions">
+            <div class="segmented" role="radiogroup" aria-label="Chart language" data-i18n-attr="aria-label:graphs.chartLang;title:graphs.chartLang" title="Chart language">
+              <input type="radio" name="lang" id="lang-en" value="EN" checked><label for="lang-en">EN</label>
+              <input type="radio" name="lang" id="lang-fr" value="FR"><label for="lang-fr">FR</label>
+            </div>
+            <button type="button" class="btn" id="from-project"><i data-icon="folder"></i><span data-i18n="graphs.fromProject">Load from project</span></button>
+            <button type="button" class="btn btn-ghost" id="reset"><i data-icon="reset"></i><span data-i18n="common.reset">Reset</span></button>
+          </div>
         </div>
 
-        <div class="sidebar sidebar-style-2" data-background-color="dark2">
-            <div class="sidebar-wrapper scrollbar scrollbar-inner">
-                <div class="sidebar-content">
-                    <ul class="nav nav-primary">
-                        <li class="nav-item">
-                            <a href="./index.html">
-                                <i class="fas fa-home"></i>
-                                <p>Home</p>
-                            </a>
-                        </li>
-                        <li class="nav-section">
-                            <span class="sidebar-mini-icon">
-                                <i class="fa fa-ellipsis-h"></i>
-                            </span>
-                        </li>
-                        <li class="nav-item">
-                            <a data-toggle="collapse" href="#sheet">
-                              <i class="fas fa-book"></i>
-                              <p>Cheat sheet</p>
-                              <span class="caret"></span>
-                            </a>
-                            <div class="collapse" id="sheet">
-                              <ul class="nav nav-collapse ">
-                                <li>
-                                  <a href="./commands.html">
-                                    <span class="sub-item">Command list</span>
-                                  </a>
-                                </li>
-                              </ul>
-                            </div>
-                        </li>
-                        <li class="nav-item active submenu">
-                            <a data-toggle="collapse" href="#rapports" aria-expanded="true">
-                                <i class="fas fa-wrench"></i>
-                                <p>Tools</p>
-                                <span class="caret"></span>
-                            </a>
-                            <div class="collapse show" id="rapports">
-                                <ul class="nav nav-collapse">
-                                    <li>
-                                        <a href="./calculatrice.html">
-                                            <span class="sub-item">CVSS 3.1 calculator</span>
-                                        </a>
-                                    </li>
-                                    <li class="active">
-                                        <a href="./graphs.html">
-                                            <span class="sub-item">Graphs generator</span>
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <a href="./generateur_vuln.html">
-                                            <span class="sub-item">Vulnerability sheet generator</span>
-                                        </a>
-                                    </li>
-                                </ul>
-                            </div>
-                        </li>
-                        <li class="nav-item">
-                            <a data-toggle="collapse" href="#project">
-                                <i class="fas fa-list"></i>
-                                <p>Pentest report</p>
-                                <span class="caret"></span>
-                            </a>
-                            <div class="collapse" id="project">
-                                <ul class="nav nav-collapse ">
-                                    <li>
-                                        <a href="./project.html">
-                                            <span class="sub-item">Project</span>
-                                        </a>
-                                    </li>
-                                </ul>
-                            </div>
-                        </li>
-                    </ul>
-                </div>
+        <div class="grid grid-4 grid-stats" id="counters">
+          <div class="card stat sev-low">
+            <label class="stat-label" for="low" data-i18n="sev.low">Low</label>
+            <div class="counter">
+              <button type="button" class="btn btn-ghost btn-icon btn-sm" data-step="-1" data-target="low" aria-label="Decrease low" data-i18n-attr="aria-label:graphs.dec.low">−</button>
+              <input type="number" id="low" class="stat-value counter-input" min="0" max="999" value="0" inputmode="numeric">
+              <button type="button" class="btn btn-ghost btn-icon btn-sm" data-step="1" data-target="low" aria-label="Increase low" data-i18n-attr="aria-label:graphs.inc.low">+</button>
             </div>
-        </div>
-        <!-- End Sidebar -->
-
-        <div class="main-panel" style="margin-top: 6em;">
-            <div class="page-inner">
-                <!-- Header Section -->
-                <div class="row justify-content-center mb-5">
-                    <div class="col-lg-10 text-center">
-                        <div class="hero-section">
-                            <div class="hero-icon mb-3">
-                                <i class="fas fa-chart-bar fa-4x text-warning"></i>
-                            </div>
-                            <h1 class="display-5 text-white font-weight-bold mb-3">Vulnerability Graphs Generator</h1>
-                            <p class="lead text-white-50 mb-4">Create professional charts for vulnerability assessment reports using the Common Vulnerability Scoring System</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Charts Section -->
-                <div class="row">
-                    <!-- Input Controls -->
-                    <div class="col-md-12 mb-4">
-                        <div class="glass-card">
-                            <h3 class="text-white mb-4">
-                                <i class="fas fa-sliders-h mr-2"></i>Vulnerability Configuration
-                            </h3>
-                            <div class="vulnerability-input">
-                                <div class="row">
-                                    <div class="col-md-3">
-                                        <div class="input-group mb-3">
-                                            <div class="input-group-prepend">
-                                                <span class="input-group-text d-flex justify-content-center align-items-center" style="color: rgb(162, 213, 114); font-weight: bold; width: 102px;">
-                                                    <i class="fas fa-info-circle mr-2"></i>Low
-                                                </span>
-                                            </div>
-                                            <input type="number" name="low" value="0" id="low" class="form-control" 
-                                                   min="0" max="999" onchange="action_bar(); action_pie()" />
-                                        </div>
-                                    </div>
-                                    <div class="col-md-3">
-                                        <div class="input-group mb-3">
-                                            <div class="input-group-prepend">
-                                                <span class="input-group-text d-flex justify-content-center align-items-center" style="color: rgb(255,205,86); font-weight: bold; width: 102px;">
-                                                    <i class="fas fa-exclamation-triangle mr-2"></i>Medium
-                                                </span>
-                                            </div>
-                                            <input type="number" name="medium" value="0" id="medium" class="form-control" 
-                                                   min="0" max="999" onchange="action_bar(); action_pie()" />
-                                        </div>
-                                    </div>
-                                    <div class="col-md-3">
-                                        <div class="input-group mb-3">
-                                            <div class="input-group-prepend">
-                                                <span class="input-group-text d-flex justify-content-center align-items-center" style="color: rgb(255, 159, 64); font-weight: bold; width: 102px;">
-                                                    <i class="fas fa-exclamation mr-2"></i>High
-                                                </span>
-                                            </div>
-                                            <input type="number" name="high" value="0" id="high" class="form-control" 
-                                                   min="0" max="999" onchange="action_bar(); action_pie()" />
-                                        </div>
-                                    </div>
-                                    <div class="col-md-3">
-                                        <div class="input-group mb-3">
-                                            <div class="input-group-prepend">
-                                                <span class="input-group-text d-flex justify-content-center align-items-center" style="color: rgb(255, 99, 132); font-weight: bold; width: 102px;">
-                                                    <i class="fas fa-skull mr-2"></i>Critical
-                                                </span>
-                                            </div>
-                                            <input type="number" name="critical" value="0" id="critical" class="form-control" 
-                                                   min="0" max="999" onchange="action_bar(); action_pie()" />
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="row">
-                    <!-- Bar Chart -->
-                    <div class="col-md-6">
-                        <div class="glass-card">
-                            <h4 class="text-white mb-3">
-                                <i class="fas fa-chart-bar mr-2"></i>Bar Chart
-                            </h4>
-                            <div class="chart-container">
-                                <div id="chartjs-bar" style="max-height: 400px; height: 400px;">
-                                    <canvas id="canvas_bar"></canvas>
-                                </div>
-                            </div>
-                            <div class="action-buttons">
-                                <button class="btn btn-glass" onclick="download_bar()">
-                                    <i class="fas fa-download mr-2"></i>Download PNG
-                                </button>
-                                <button class="btn btn-glass" onclick="copy_bar()">
-                                    <i class="fas fa-copy mr-2"></i>Copy to Clipboard
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Pie Chart -->
-                    <div class="col-md-6">
-                        <div class="glass-card">
-                            <h4 class="text-white mb-3">
-                                <i class="fas fa-chart-pie mr-2"></i>Pie Chart
-                            </h4>
-                            <div class="chart-container">
-                                <div id="chartjs-pie" style="max-height: 400px; height: 400px;">
-                                    <canvas id="canvas_pie"></canvas>
-                                </div>
-                            </div>
-                            <div class="action-buttons">
-                                <button class="btn btn-glass" onclick="download_pie()">
-                                    <i class="fas fa-download mr-2"></i>Download PNG
-                                </button>
-                                <button class="btn btn-glass" onclick="copy_pie()">
-                                    <i class="fas fa-copy mr-2"></i>Copy to Clipboard
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Info Section -->
-                <div class="row mt-4">
-                    <div class="col-md-12">
-                        <div class="glass-card">
-                            <h4 class="text-white mb-3">
-                                <i class="fas fa-info-circle mr-2"></i>How to Use
-                            </h4>
-                            <div class="row">
-                                <div class="col-md-4">
-                                    <div class="text-center mb-3">
-                                        <i class="fas fa-edit text-primary" style="font-size: 2rem;"></i>
-                                        <h5 class="text-white mt-2">1. Input Values</h5>
-                                        <p class="text-white-50">Enter the number of vulnerabilities for each severity level</p>
-                                    </div>
-                                </div>
-                                <div class="col-md-4">
-                                    <div class="text-center mb-3">
-                                        <i class="fas fa-eye text-success" style="font-size: 2rem;"></i>
-                                        <h5 class="text-white mt-2">2. Preview Charts</h5>
-                                        <p class="text-white-50">View real-time updates of your vulnerability charts</p>
-                                    </div>
-                                </div>
-                                <div class="col-md-4">
-                                    <div class="text-center mb-3">
-                                        <i class="fas fa-download text-warning" style="font-size: 2rem;"></i>
-                                        <h5 class="text-white mt-2">3. Export Results</h5>
-                                        <p class="text-white-50">Download as PNG or copy to clipboard for reports</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+          </div>
+          <div class="card stat sev-medium">
+            <label class="stat-label" for="medium" data-i18n="sev.medium">Medium</label>
+            <div class="counter">
+              <button type="button" class="btn btn-ghost btn-icon btn-sm" data-step="-1" data-target="medium" aria-label="Decrease medium" data-i18n-attr="aria-label:graphs.dec.medium">−</button>
+              <input type="number" id="medium" class="stat-value counter-input" min="0" max="999" value="0" inputmode="numeric">
+              <button type="button" class="btn btn-ghost btn-icon btn-sm" data-step="1" data-target="medium" aria-label="Increase medium" data-i18n-attr="aria-label:graphs.inc.medium">+</button>
             </div>
+          </div>
+          <div class="card stat sev-high">
+            <label class="stat-label" for="high" data-i18n="sev.high">High</label>
+            <div class="counter">
+              <button type="button" class="btn btn-ghost btn-icon btn-sm" data-step="-1" data-target="high" aria-label="Decrease high" data-i18n-attr="aria-label:graphs.dec.high">−</button>
+              <input type="number" id="high" class="stat-value counter-input" min="0" max="999" value="0" inputmode="numeric">
+              <button type="button" class="btn btn-ghost btn-icon btn-sm" data-step="1" data-target="high" aria-label="Increase high" data-i18n-attr="aria-label:graphs.inc.high">+</button>
+            </div>
+          </div>
+          <div class="card stat sev-critical">
+            <label class="stat-label" for="critical" data-i18n="sev.critical">Critical</label>
+            <div class="counter">
+              <button type="button" class="btn btn-ghost btn-icon btn-sm" data-step="-1" data-target="critical" aria-label="Decrease critical" data-i18n-attr="aria-label:graphs.dec.critical">−</button>
+              <input type="number" id="critical" class="stat-value counter-input" min="0" max="999" value="0" inputmode="numeric">
+              <button type="button" class="btn btn-ghost btn-icon btn-sm" data-step="1" data-target="critical" aria-label="Increase critical" data-i18n-attr="aria-label:graphs.inc.critical">+</button>
+            </div>
+          </div>
         </div>
 
-        <!-- End Custom template -->
+        <div class="grid grid-2 mt-2">
+          <section class="card">
+            <div class="card-header">
+              <h2><i data-icon="chart"></i><span data-i18n="graphs.bar">Bar chart</span></h2>
+              <div class="actions">
+                <button type="button" class="btn btn-sm" data-export="bar" data-mode="download"><i data-icon="download" class="icon-sm"></i>PNG</button>
+                <button type="button" class="btn btn-sm" data-export="bar" data-mode="copy"><i data-icon="copy" class="icon-sm"></i><span data-i18n="common.copy">Copy</span></button>
+              </div>
+            </div>
+            <div class="card-body"><div class="chart-box"><canvas id="canvas_bar" role="img" aria-label="Bar chart of vulnerabilities per severity" data-i18n-attr="aria-label:graphs.barLabel"></canvas></div></div>
+          </section>
+
+          <section class="card">
+            <div class="card-header">
+              <h2><i data-icon="pie"></i><span data-i18n="graphs.pie">Pie chart</span></h2>
+              <div class="actions">
+                <button type="button" class="btn btn-sm" data-export="pie" data-mode="download"><i data-icon="download" class="icon-sm"></i>PNG</button>
+                <button type="button" class="btn btn-sm" data-export="pie" data-mode="copy"><i data-icon="copy" class="icon-sm"></i><span data-i18n="common.copy">Copy</span></button>
+              </div>
+            </div>
+            <div class="card-body"><div class="chart-box"><canvas id="canvas_pie" role="img" aria-label="Pie chart of vulnerabilities per severity" data-i18n-attr="aria-label:graphs.pieLabel"></canvas></div></div>
+          </section>
+        </div>
+        <p class="small faint mt-2" id="total"></p>
+      </main>
     </div>
-    <!--   Core JS Files   -->
-    <script src="./assets/js/core/jquery.3.2.1.min.js"></script>
-    <script src="./assets/js/core/popper.min.js"></script>
-    <script src="./assets/js/core/bootstrap.min.js"></script>
+  </div>
 
-    <!-- jQuery UI -->
-    <script src="./assets/js/plugin/jquery-ui-1.12.1.custom/jquery-ui.min.js"></script>
-    <script src="./assets/js/plugin/jquery-ui-touch-punch/jquery.ui.touch-punch.min.js"></script>
-
-    <!-- jQuery Scrollbar -->
-    <script src="./assets/js/plugin/jquery-scrollbar/jquery.scrollbar.min.js"></script>
-
-    <!-- jQuery Sparkline -->
-    <script src="./assets/js/plugin/jquery.sparkline/jquery.sparkline.min.js"></script>
-
-    <!-- Chart Circle -->
-    <script src="./assets/js/plugin/chart-circle/circles.min.js"></script>
-
-    <!-- Datatables -->
-    <script src="./assets/js/plugin/datatables/datatables.min.js"></script>
-
-    <!-- Bootstrap Notify -->
-    <script src="./assets/js/plugin/bootstrap-notify/bootstrap-notify.min.js"></script>
-
-    <!-- jQuery Vector Maps -->
-    <script src="./assets/js/plugin/jqvmap/jquery.vmap.min.js"></script>
-    <script src="./assets/js/plugin/jqvmap/maps/jquery.vmap.world.js"></script>
-
-
-    <!-- Atlantis JS -->
-    <script src="./assets/js/atlantis.min.js"></script>
-
-
-    <!-- Init to check the space required -->
-    <script src="./assets/js/init.js"></script>
-
-    <!-- Graphs functionality -->
-    <script src="./assets/js/graphs.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+  <script src="assets/js/cvss-risk.js"></script>
+  <script src="assets/js/graphs.js"></script>
 </body>
-
 </html>

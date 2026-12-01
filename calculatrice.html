@@ -1,372 +1,103 @@
 <!DOCTYPE html>
-<html lang="fr">
-
+<html lang="en">
 <head>
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta charset="utf-8">
-    <title>Pentest Helper - CVSS Calculator</title>
-    <meta content="width=device-width, initial-scale=1.0, shrink-to-fit=no" name="viewport" />
-    <link rel="icon" href="./assets/images/icon.ico" type="image/x-icon" />
-    <script async defer src="https://buttons.github.io/buttons.js"></script>
-    <script src="https://cdn.jsdelivr.net/gh/cvssjs/cvssjs/cvss.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
-
-    <!-- Fonts and icons -->
-    <script src="./assets/js/plugin/webfont/webfont.min.js"></script>
-    <script>    
-        WebFont.load({
-            google: { families: ["Lato:300,400,700,900"] },
-            custom: {
-                families: [
-                    "Flaticon",
-                    "Font Awesome 5 Solid",
-                    "Font Awesome 5 Regular",
-                    "Font Awesome 5 Brands",
-                    "simple-line-icons",
-                ],
-                urls: ["./assets/css/fonts.min.css"],
-            },
-            active: function () {
-                sessionStorage.fonts = true;
-            },
-        });
-    </script>
-
-    <!-- CSS Files -->
-    <link rel="stylesheet" href="./assets/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="./assets/css/atlantis.min.css" />
-    <link rel="stylesheet" type="text/css" media="all" href="https://cdn.jsdelivr.net/gh/cvssjs/cvssjs/cvss.css">
-    <link rel="stylesheet" href="./assets/css/calculatrice.css" />
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title data-i18n="cvss.docTitle">CVSS 3.1 calculator · Pentest Helper</title>
+  <meta name="description" content="CVSS 3.1 base score calculator with exploitability, impact and risk matrix.">
+  <link rel="icon" href="assets/images/icon.ico">
+  <script>(function () { try { var t = localStorage.getItem('ph-theme'); if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.setAttribute('data-theme', t); } catch (e) {} })();</script>
+  <script src="assets/js/i18n.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="assets/css/app.css">
 </head>
 
-<body data-background-color="dark">
-    <div class="wrapper">
-        <div class="main-header">
-            <!-- Logo Header -->
-            <div class="logo-header" data-background-color="dark2">
-                <a href="./index.html" class="logo">
-                    <img src="./assets/images/logo.png" alt="navbar brand" class="navbar-brand" width="70px" />
-                </a>
-                <button class="navbar-toggler sidenav-toggler ml-auto" type="button" data-toggle="collapse"
-                    data-target="collapse" aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon">
-                        <i class="icon-menu"></i>
-                    </span>
-                </button>
-                <button class="topbar-toggler more">
-                    <i class="icon-options-vertical"></i>
-                </button>
-                <div class="nav-toggle">
-                    <button class="btn btn-toggle toggle-sidebar">
-                        <i class="icon-menu"></i>
-                    </button>
-                </div>
-            </div>
-            <!-- End Logo Header -->
+<body data-page="cvss">
+  <div class="app">
+    <aside class="sidebar" id="sidebar" data-i18n-attr="aria-label:shell.mainNav" aria-label="Main navigation"></aside>
+    <div class="sidebar-backdrop" data-nav-close></div>
 
-            <!-- Navbar Header -->
-            <nav class="navbar navbar-header navbar-expand-lg" data-background-color="dark">
-                <div class="container-fluid">
+    <div class="main">
+      <header class="topbar" id="topbar"></header>
 
-                    <div style="margin-left: auto; color: white;">
-                        <h2 class="text-center">CVSS 3.1 calculator</h1>
-                    </div>
-                    
-                    <ul class="navbar-nav topbar-nav ml-md-auto align-items-center">
-                        <li class="nav-item hidden-caret">
-                            <a class="github-button" href="https://github.com/Darkiros/Darkiros.github.io" data-color-scheme="no-preference: dark; light: light; dark: dark;" data-show-count="true" data-icon="octicon-star" data-size="large" aria-label="Star Darkiros/Darkiros.github.io on GitHub">
-                              Star
-                            </a>
-                        </li>
-                        <li class="nav-item dropdown hidden-caret">
-                            <a class="dropdown-toggle profile-pic" data-toggle="dropdown" href="#"
-                                aria-expanded="false">
-                                <div class="avatar-sm">
-                                    <img src="./assets/images/Darkiros.jpg" alt="..."
-                                        class="avatar-img rounded-circle" />
-                                </div>
-                            </a>
-                            <ul class="dropdown-menu dropdown-user animated fadeIn">
-                                <div class="dropdown-user-scroll scrollbar-outer">
-                                    <li>
-                                        <div class="user-box">
-                                            <div class="avatar-lg ml-auto mr-auto">
-                                                <img src="./assets/images/Darkiros.jpg" alt="image profile"
-                                                    class="avatar-img rounded" />
-                                            </div>
-                                        </div>
-                                    </li>
-                                    <li>
-                                        <div class="dropdown-divider"></div>
-                                        <a class="dropdown-item" href="https://github.com/Darkiros" target="_blank"
-                                            rel="noopener noreferrer">
-                                            <div class="avatar-sm ml-auto mr-auto">
-                                                <img src="./assets/images/github.png" alt="Github Darkiros"
-                                                    class="avatar-img rounded-circle">
-                                            </div>
-                                        </a>
-                                        <p class="text-center dropdown-header">Made by Darkiros</p>
-                                    </li>
-                                </div>
-                            </ul>
-                        </li>
-                    </ul>
-                </div>
-            </nav>
-            <!-- End Navbar -->
+      <main class="content">
+        <div class="page-header">
+          <div>
+            <h1 data-i18n="nav.cvss">CVSS 3.1 calculator</h1>
+            <p data-i18n="cvss.lead">Pick the base metrics. The vector is kept in the URL so you can share or bookmark a score.</p>
+          </div>
+          <div class="actions">
+            <button type="button" class="btn" id="reset"><i data-icon="reset"></i><span data-i18n="common.reset">Reset</span></button>
+            <button type="button" class="btn" id="copy-link"><i data-icon="link"></i><span data-i18n="cvss.copyLink">Copy link</span></button>
+          </div>
         </div>
 
-        <div class="sidebar sidebar-style-2" data-background-color="dark2">
-            <div class="sidebar-wrapper scrollbar scrollbar-inner">
-                <div class="sidebar-content">
-                    <ul class="nav nav-primary">
-                        <li class="nav-item">
-                            <a href="./index.html">
-                                <i class="fas fa-home"></i>
-                                <p>Home</p>
-                            </a>
-                        </li>
-                        <li class="nav-section">
-                            <span class="sidebar-mini-icon">
-                                <i class="fa fa-ellipsis-h"></i>
-                            </span>
-                        </li>
-                        <li class="nav-item">
-                            <a data-toggle="collapse" href="#sheet">
-                              <i class="fas fa-book"></i>
-                              <p>Cheat sheet</p>
-                              <span class="caret"></span>
-                            </a>
-                            <div class="collapse" id="sheet">
-                              <ul class="nav nav-collapse ">
-                                <li>
-                                  <a href="./commands.html">
-                                    <span class="sub-item">Command list</span>
-                                  </a>
-                                </li>
-                              </ul>
-                            </div>
-                        </li>
-                        <li class="nav-item active submenu">
-                            <a data-toggle="collapse" href="#rapports" aria-expanded="true">
-                                <i class="fas fa-wrench"></i>
-                                <p>Tools</p>
-                                <span class="caret"></span>
-                            </a>
-                            <div class="collapse show" id="rapports">
-                                <ul class="nav nav-collapse">
-                                    <li class="active">
-                                        <a href="./calculatrice.html">
-                                            <span class="sub-item">CVSS 3.1 calculator</span>
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <a href="./graphs.html">
-                                            <span class="sub-item">Graphs generator</span>
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <a href="./generateur_vuln.html">
-                                            <span class="sub-item">Vulnerability sheet generator</span>
-                                        </a>
-                                    </li>
-                                </ul>
-                            </div>
-                        </li>
-                        <li class="nav-item">
-                            <a data-toggle="collapse" href="#project">
-                                <i class="fas fa-list"></i>
-                                <p>Pentest report</p>
-                                <span class="caret"></span>
-                            </a>
-                            <div class="collapse" id="project">
-                                <ul class="nav nav-collapse ">
-                                    <li>
-                                        <a href="./project.html">
-                                            <span class="sub-item">Project</span>
-                                        </a>
-                                    </li>
-                                </ul>
-                            </div>
-                        </li>
-                    </ul>
+        <div class="split split-wide">
+          <div class="stack">
+            <section class="card">
+              <div class="card-header"><h2><i data-icon="sliders"></i><span data-i18n="cvss.baseMetrics">Base metrics</span></h2></div>
+              <div class="card-body">
+                <div id="cvssboard"></div>
+              </div>
+            </section>
+
+            <section class="card">
+              <div class="card-header">
+                <h2><i data-icon="info"></i><span data-i18n="cvss.matrix">Risk matrix</span></h2>
+                <span class="actions small faint" data-i18n="cvss.matrixHint">Risk = Impact × Exploitability</span>
+              </div>
+              <div class="card-body">
+                <div class="table-wrap">
+                  <table class="table risk-matrix" id="risk-matrix"></table>
                 </div>
+              </div>
+            </section>
+          </div>
+
+          <aside class="card sticky" aria-live="polite">
+            <div class="card-body stack">
+              <div class="score-hero">
+                <div class="score-ring" id="score-ring"><div id="score">–</div></div>
+                <div>
+                  <div class="label" data-i18n="cvss.baseScore">CVSS 3.1 base score</div>
+                  <div class="severity" id="severity">Not scored</div>
+                  <div class="small faint" id="completion">Select all 8 metrics</div>
+                </div>
+              </div>
+
+              <div class="vector">
+                <code id="vector">CVSS:3.1/AV:_/AC:_/PR:_/UI:_/S:_/C:_/I:_/A:_</code>
+                <button type="button" class="btn btn-ghost btn-icon btn-sm" id="copy-vector" title="Copy vector" aria-label="Copy vector" data-i18n-attr="title:cvss.copyVector;aria-label:cvss.copyVector"><i data-icon="copy" class="icon-sm"></i></button>
+              </div>
+
+              <div class="metric-list" id="metrics">
+                <div class="metric" id="m-expl"><div class="label" data-i18n="risk.exploitability">Exploitability</div><div class="value">–</div><div class="sub">&nbsp;</div></div>
+                <div class="metric" id="m-impact"><div class="label" data-i18n="risk.impact">Impact</div><div class="value">–</div><div class="sub">&nbsp;</div></div>
+                <div class="metric" id="m-risk"><div class="label" data-i18n="risk.risk">Risk</div><div class="value">–</div><div class="sub">&nbsp;</div></div>
+              </div>
+
+              <div class="radar-box"><canvas id="radar" aria-label="CVSS radar chart" data-i18n-attr="aria-label:cvss.radarLabel" role="img"></canvas></div>
+
+              <div class="grid grid-2" style="gap: 8px;">
+                <button type="button" class="btn" id="download-radar"><i data-icon="download"></i><span data-i18n="cvss.radarPng">Radar PNG</span></button>
+                <button type="button" class="btn" id="copy-radar"><i data-icon="copy"></i><span data-i18n="cvss.copyRadar">Copy radar</span></button>
+                <button type="button" class="btn" id="download-metrics"><i data-icon="download"></i><span data-i18n="cvss.metricsPng">Metrics PNG</span></button>
+                <button type="button" class="btn" id="copy-metrics"><i data-icon="copy"></i><span data-i18n="cvss.copyMetrics">Copy metrics</span></button>
+              </div>
             </div>
+          </aside>
         </div>
-        <!-- End Sidebar -->
-
-        <div class="main-panel" style="margin-top: 6em;">
-            <div class="page-inner">
-                <!-- Header Section -->
-                <div class="row justify-content-center mb-5">
-                    <div class="col-lg-10 text-center">
-                        <div class="hero-section">
-                            <div class="hero-icon mb-3">
-                                <i class="fas fa-calculator fa-4x text-success"></i>
-                            </div>
-                            <h1 class="display-5 text-white font-weight-bold mb-3">CVSS 3.1 Calculator</h1>
-                            <p class="lead text-white-50 mb-4">
-                                Calculate accurate vulnerability scores using the Common Vulnerability Scoring System v3.1
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- CVSS Calculator Section -->
-                <div class="row justify-content-center mb-5" style="position: relative; z-index: 9999;">
-                    <div class="col-lg-10">
-                        <div class="card glass-card" style="position: relative; z-index: 9999;">
-                            <div class="card-header text-center bg-transparent border-0" style="position: relative; z-index: 9999;">
-                                <h4 class="text-white mb-0">
-                                    <i class="fas fa-sliders-h mr-2"></i>CVSS Configuration
-                                </h4>
-                            </div>
-                            <div class="card-body" style="position: relative; z-index: 9999;">
-                                <div id="cvssboard" style="position: relative; z-index: 9999;"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Results Section -->
-                <div class="row">
-                    <!-- Radar Chart -->
-                    <div class="col-lg-6 mb-4">
-                        <div class="card glass-card h-100">
-                            <div class="card-header text-center bg-transparent border-0">
-                                <h5 class="text-white mb-0">
-                                    <i class="fas fa-chart-area mr-2"></i>Vulnerability Radar
-                                </h5>
-                            </div>
-                            <div class="card-body text-center">
-                                <div id="chartjs-radar">
-                                    <canvas id="canvas"></canvas>
-                                </div>
-                                <div class="mt-4">
-                                    <button class="btn btn-outline-primary btn-modern" onclick="download_radar()">
-                                        <i class="fas fa-download mr-2"></i>Download Radar
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Metrics Table -->
-                    <div class="col-lg-6 mb-4">
-                        <div class="card glass-card h-100">
-                            <div class="card-header text-center bg-transparent border-0">
-                                <h5 class="text-white mb-0">
-                                    <i class="fas fa-table mr-2"></i>CVSS Metrics
-                                </h5>
-                            </div>
-                            <div class="card-body">
-                                <div class="metrics-container" id="metricsTable">
-                                    <div class="metric-item">
-                                        <div class="metric-label">
-                                            <i class="fas fa-crosshairs text-warning"></i>
-                                            <span>Exploitability</span>
-                                        </div>
-                                        <div class="metric-value" id="exploitability">0</div>
-                                    </div>
-                                    
-                                    <div class="metric-item">
-                                        <div class="metric-label">
-                                            <i class="fas fa-exclamation-triangle text-danger"></i>
-                                            <span>Impact</span>
-                                        </div>
-                                        <div class="metric-value" id="impact">0</div>
-                                    </div>
-                                    
-                                    <div class="metric-item">
-                                        <div class="metric-label">
-                                            <i class="fas fa-shield-alt text-info"></i>
-                                            <span>Risk Score</span>
-                                        </div>
-                                        <div class="metric-value main-score" id="risk">0</div>
-                                    </div>
-                                </div>
-                                
-                                <div class="text-center mt-4">
-                                    <button class="btn btn-outline-success btn-modern" onclick="download_metrics()">
-                                        <i class="fas fa-download mr-2"></i>Download Metrics
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Info Section -->
-                <div class="row justify-content-center mt-5">
-                    <div class="col-lg-10">
-                        <div class="card glass-card">
-                            <div class="card-body text-center">
-                                <h5 class="text-white mb-3">
-                                    <i class="fas fa-info-circle mr-2"></i>About CVSS 3.1
-                                </h5>
-                                <p class="text-white-50 mb-0">
-                                    The Common Vulnerability Scoring System (CVSS) provides a way to capture the principal characteristics 
-                                    of a vulnerability and produce a numerical score reflecting its severity. This score helps organizations 
-                                    properly assess and prioritize their vulnerability management processes.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- End Custom template -->
+      </main>
     </div>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.17.1/moment.min.js"></script>
-    <script src="assets/js/html2canvas.min.js"></script>
-    <!-- Notify -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/simple-notify@0.5.5/dist/simple-notify.min.css" />
-    <script src="https://cdn.jsdelivr.net/npm/simple-notify@0.5.5/dist/simple-notify.min.js"></script>
-    <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
-    <!--   Core JS Files   -->
-    <script src="./assets/js/core/jquery.3.2.1.min.js"></script>
-    <script src="./assets/js/core/popper.min.js"></script>
-    <script src="./assets/js/core/bootstrap.min.js"></script>
+  </div>
 
-    <!-- jQuery UI -->
-    <script src="./assets/js/plugin/jquery-ui-1.12.1.custom/jquery-ui.min.js"></script>
-    <script src="./assets/js/plugin/jquery-ui-touch-punch/jquery.ui.touch-punch.min.js"></script>
-
-    <!-- jQuery Scrollbar -->
-    <script src="./assets/js/plugin/jquery-scrollbar/jquery.scrollbar.min.js"></script>
-
-    <!-- Chart JS -->
-    <script src=https://cdn.jsdelivr.net/npm/chart.js@4.2.1/dist/chart.umd.min.js></script>
-
-    <!-- jQuery Sparkline -->
-    <script src="./assets/js/plugin/jquery.sparkline/jquery.sparkline.min.js"></script>
-
-    <!-- Chart Circle -->
-    <script src="./assets/js/plugin/chart-circle/circles.min.js"></script>
-
-    <!-- Datatables -->
-    <script src="./assets/js/plugin/datatables/datatables.min.js"></script>
-
-    <!-- Bootstrap Notify -->
-    <script src="./assets/js/plugin/bootstrap-notify/bootstrap-notify.min.js"></script>
-
-    <!-- jQuery Vector Maps -->
-    <script src="./assets/js/plugin/jqvmap/jquery.vmap.min.js"></script>
-    <script src="./assets/js/plugin/jqvmap/maps/jquery.vmap.world.js"></script>
-
-    <!-- Sweet Alert -->
-    <script src="./assets/js/plugin/sweetalert/sweetalert.min.js"></script>
-
-    <!-- Atlantis JS -->
-    <script src="./assets/js/atlantis.min.js"></script>
-
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r121/three.min.js"></script>
-
-    <!-- Init to check the space required -->
-    <script src="./assets/js/init.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="assets/js/vendor/cvss.js"></script>
+  <script src="assets/js/cvss-risk.js"></script>
+  <script src="assets/js/calculatrice.js"></script>
 </body>
-<script src="./assets/js/calculatrice.js"></script>
 </html>

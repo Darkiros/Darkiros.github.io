@@ -888,7 +888,7 @@ var data = [
         "tool": "NetExec",
         "category": "RECON",
         "information": "NetExec - enumerate password policy",
-        "command": "nxc smb 10.10.10.161 -u '[user]' -p '[password]' --pass-pol",
+        "command": "nxc smb [ip] -u '[user]' -p '[password]' --pass-pol",
         "link": "https://github.com/Pennyw0rth/NetExec"
     },
     {
@@ -900,10 +900,10 @@ var data = [
         "link": "https://github.com/Pennyw0rth/NetExec"
     },
     {
-        "id": 125,
+        "id": 256,
         "tool": "NetExec",
         "category": "RECON",
-        "information": "NetExec - enumerate anonymouse login",
+        "information": "NetExec - enumerate anonymous login",
         "command": "nxc smb [ip] -u 'a' -p ''",
         "link": "https://github.com/Pennyw0rth/NetExec"
     },

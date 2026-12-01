@@ -1,346 +1,109 @@
 <!DOCTYPE html>
-<html lang="fr">
-
+<html lang="en">
 <head>
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta charset="utf-8">
-    <title>Pentest Helper - Command list</title>
-    <meta content="width=device-width, initial-scale=1.0, shrink-to-fit=no" name="viewport" />
-    <script src="https://cdn.jsdelivr.net/npm/simple-notify@0.5.5/dist/simple-notify.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.17.1/moment.min.js"></script>
-    <script src="./assets/js/html2canvas.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
-    <script src=https://cdn.jsdelivr.net/npm/chart.js@4.2.1/dist/chart.umd.min.js></script>
-
-
-    <script src="https://unpkg.com/docx@7.1.0/build/index.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/1.3.8/FileSaver.js"></script>
-
-
-    <!-- Fonts and icons -->
-    <script src="./assets/js/plugin/webfont/webfont.min.js"></script>
-    <link rel="icon" href="./assets/images/icon.ico" type="image/x-icon" />
-    <link rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
-
-    <!-- highlight css -->
-    <link href="./assets/highlight/styles/atom-one-dark.css" rel="stylesheet" />
-
-    <!-- List of cheat sheet -->
-    <script src="./assets/js/cheatSheet.js"></script>
-    
-    <!-- Commands specific JS -->
-    <script src="./assets/js/commands.js"></script>
-
-    <!-- CSS Files -->
-    <link rel="stylesheet" href="./assets/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="./assets/css/atlantis.min.css" />
-    <link rel="stylesheet" href="./assets/css/commands.css" />
-    <link rel="stylesheet" type="text/css" media="all" href="https://cdn.jsdelivr.net/gh/cvssjs/cvssjs/cvss.css" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/simple-notify@0.5.5/dist/simple-notify.min.css" />
-    <link rel="stylesheet" href="./assets/css/toggle.css" />
-    <script async defer src="https://buttons.github.io/buttons.js"></script>
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title data-i18n="commands.docTitle">Command cheat sheet · Pentest Helper</title>
+  <meta name="description" content="Searchable pentest command cheat sheet with fill-in parameters.">
+  <link rel="icon" href="assets/images/icon.ico">
+  <script>(function () { try { var t = localStorage.getItem('ph-theme'); if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.setAttribute('data-theme', t); } catch (e) {} })();</script>
+  <script src="assets/js/i18n.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="assets/css/app.css">
 </head>
 
+<body data-page="commands">
+  <div class="app">
+    <aside class="sidebar" id="sidebar" data-i18n-attr="aria-label:shell.mainNav" aria-label="Main navigation"></aside>
+    <div class="sidebar-backdrop" data-nav-close></div>
 
-<body data-background-color="dark">
-    <div class="wrapper">
-        <div class="main-header">
-            <!-- Logo Header -->
-            <div class="logo-header" data-background-color="dark2">
-                <a href="./index.html" class="logo">
-                    <img src="./assets/images/logo.png" alt="navbar brand" class="navbar-brand" width="70px" />
-                </a>
-                <button class="navbar-toggler sidenav-toggler ml-auto" type="button" data-toggle="collapse"
-                    data-target="collapse" aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon">
-                        <i class="icon-menu"></i>
-                    </span>
-                </button>
-                <button class="topbar-toggler more">
-                    <i class="icon-options-vertical"></i>
-                </button>
-                <div class="nav-toggle">
-                    <button class="btn btn-toggle toggle-sidebar">
-                        <i class="icon-menu"></i>
-                    </button>
-                </div>
-            </div>
-            <!-- End Logo Header -->
+    <div class="main">
+      <header class="topbar" id="topbar"></header>
 
-            <!-- Navbar Header -->
-            <nav class="navbar navbar-header navbar-expand-lg" data-background-color="dark">
-                <div class="container-fluid">
-
-                    <div style="margin-left: auto; color: white;">
-                        <h2 class="text-center" id="title">Cheat sheet</h1>
-                    </div>
-
-                    <ul class="navbar-nav topbar-nav ml-md-auto align-items-center">
-                        <li class="nav-item hidden-caret">
-                            <a class="github-button" href="https://github.com/Darkiros/Darkiros.github.io"
-                                data-color-scheme="no-preference: dark; light: light; dark: dark;"
-                                data-show-count="true" data-icon="octicon-star" data-size="large"
-                                aria-label="Star Darkiros/Darkiros.github.io on GitHub">
-                                Star
-                            </a>
-                        </li>
-                        <li class="nav-item dropdown hidden-caret">
-                            <a class="dropdown-toggle profile-pic" data-toggle="dropdown" href="#"
-                                aria-expanded="false">
-                                <div class="avatar-sm">
-                                    <img src="./assets/images/Darkiros.jpg" alt="..."
-                                        class="avatar-img rounded-circle" />
-                                </div>
-                            </a>
-                            <ul class="dropdown-menu dropdown-user animated fadeIn">
-                                <div class="dropdown-user-scroll scrollbar-outer">
-                                    <li>
-                                        <div class="user-box">
-                                            <div class="avatar-lg ml-auto mr-auto">
-                                                <img src="./assets/images/Darkiros.jpg" alt="image profile"
-                                                    class="avatar-img rounded" />
-                                            </div>
-                                        </div>
-                                    </li>
-                                    <li>
-                                        <div class="dropdown-divider"></div>
-                                        <a class="dropdown-item" href="https://github.com/Darkiros" target="_blank"
-                                            rel="noopener noreferrer">
-                                            <div class="avatar-sm ml-auto mr-auto">
-                                                <img src="./assets/images/github.png" alt="Github Darkiros"
-                                                    class="avatar-img rounded-circle">
-                                            </div>
-                                        </a>
-                                        <p class="text-center dropdown-header">Made by Darkiros</p>
-                                    </li>
-                                </div>
-                            </ul>
-                        </li>
-                    </ul>
-                </div>
-            </nav>
-            <!-- End Navbar -->
+      <main class="content content-narrow">
+        <div class="page-header">
+          <div>
+            <h1 data-i18n="commands.title">Command cheat sheet</h1>
+            <p><span id="total-count"></span>. <span data-i18n="commands.lead">Click a command to fill its parameters — values you type are remembered for the next commands.</span></p>
+          </div>
         </div>
 
-        <div class="sidebar sidebar-style-2" data-background-color="dark2">
-            <div class="sidebar-wrapper scrollbar scrollbar-inner">
-                <div class="sidebar-content">
-                    <ul class="nav nav-primary">
-                        <li class="nav-item">
-                            <a href="./index.html">
-                                <i class="fas fa-home"></i>
-                                <p>Home</p>
-                            </a>
-                        </li>
-                        <li class="nav-section">
-                            <span class="sidebar-mini-icon">
-                                <i class="fa fa-ellipsis-h"></i>
-                            </span>
-                        </li>
-                        <li class="nav-item active submenu">
-                            <a data-toggle="collapse" href="#sheet" aria-expanded="true">
-                              <i class="fas fa-book"></i>
-                              <p>Cheat sheet</p>
-                              <span class="caret"></span>
-                            </a>
-                            <div class="collapse show" id="sheet">
-                              <ul class="nav nav-collapse ">
-                                <li class="active">
-                                  <a href="./commands.html">
-                                    <span class="sub-item">Command list</span>
-                                  </a>
-                                </li>
-                              </ul>
-                            </div>
-                        </li>
-                        <li class="nav-item">
-                            <a data-toggle="collapse" href="#rapports">
-                                <i class="fas fa-wrench"></i>
-                                <p>Tools</p>
-                                <span class="caret"></span>
-                            </a>
-                            <div class="collapse" id="rapports">
-                                <ul class="nav nav-collapse">
-                                    <li>
-                                        <a href="./calculatrice.html">
-                                            <span class="sub-item">CVSS 3.1 calculator</span>
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <a href="./graphs.html">
-                                            <span class="sub-item">Graphs generator</span>
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <a href="./generateur_vuln.html">
-                                            <span class="sub-item">Vulnerability sheet generator</span>
-                                        </a>
-                                    </li>
-                                </ul>
-                            </div>
-                        </li>
-                        <li class="nav-item">
-                            <a data-toggle="collapse" href="#project">
-                                <i class="fas fa-list"></i>
-                                <p>Pentest report</p>
-                                <span class="caret"></span>
-                            </a>
-                            <div class="collapse" id="project">
-                                <ul class="nav nav-collapse ">
-                                    <li>
-                                        <a href="./project.html">
-                                            <span class="sub-item">Project</span>
-                                        </a>
-                                    </li>
-                                </ul>
-                            </div>
-                        </li>
-                    </ul>
-                </div>
+        <div class="card">
+          <div class="card-body stack">
+            <div class="cmd-toolbar">
+              <div class="input-icon">
+                <i data-icon="search"></i>
+                <input type="search" id="search" class="input" placeholder="Search a tool, technique or command…" autocomplete="off" spellcheck="false" aria-label="Search commands" data-i18n-attr="placeholder:commands.search;aria-label:commands.searchLabel">
+                <kbd>/</kbd>
+              </div>
+              <select id="tool-filter" class="select" aria-label="Filter by tool" data-i18n-attr="aria-label:commands.filterTool" style="height: 42px;">
+                <option value="" data-i18n="commands.allTools">All tools</option>
+              </select>
             </div>
+            <div class="cluster" id="categories" aria-label="Filter by category" data-i18n-attr="aria-label:commands.filterCat"></div>
+          </div>
+
+          <div class="spread" style="padding: 10px 20px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+            <span class="small muted" id="result-count"></span>
+            <button type="button" class="btn btn-ghost btn-sm" id="reset-filters" hidden><i data-icon="reset" class="icon-sm"></i><span data-i18n="commands.resetFilters">Reset filters</span></button>
+          </div>
+
+          <div class="cmd-list" id="command-list"></div>
+          <div class="empty-state" id="empty" hidden>
+            <i data-icon="search"></i>
+            <strong data-i18n="commands.emptyTitle">No command found</strong>
+            <span data-i18n="commands.emptyText">Try another keyword or remove a filter.</span>
+          </div>
+          <div class="pager" id="pager">
+            <label class="small muted pager-size"><span data-i18n="pager.perPage">Per page</span>
+              <select id="page-size" class="select">
+                <option value="25">25</option>
+                <option value="50">50</option>
+                <option value="100">100</option>
+              </select>
+            </label>
+            <nav class="pager-pages" id="pages" aria-label="Pagination" data-i18n-attr="aria-label:pager.label"></nav>
+          </div>
         </div>
-        <!-- End Sidebar -->
+      </main>
+    </div>
+  </div>
 
-        <div class="main-panel" style="margin-top: 6em;">
-            <div class="page-inner">
-                <div class="row">
-                    <div class="col-md-12">
-                        <div class="card">
-                            <div class="card-header">
-                                <div class="d-flex">
-                                    <h4 class="card-title">Command list</h4>
-                                </div>
-                            </div>
-                            <div class="card-body">
-                                <!-- Modal in full screen -->
-                                <div class="modal fade" id="openCommand" tabindex="-1" role="dialog"
-                                    aria-labelledby="addRowModalLabel" aria-hidden="true">
-                                    <div class="modal-dialog modal-dialog-centered" role="document" style="max-width: 50%;">
-                                        <div class="modal-content" style="background-color: #1a2035;">
-                                            <div class="card">
-                                                <div class="card-header">
-                                                    <div class="d-flex align-items-center">
-                                                        <h4 class="card-title" id="command_title"
-                                                            style="margin-left: auto; margin-right: auto;">Command</h4>
-                                                        <button type="button" class="close" data-dismiss="modal"
-                                                            aria-label="Close">
-                                                            <span aria-hidden="true">×</span>
-                                                        </button>
-                                                    </div>
-                                                </div>
-                                                <div class="card-body">
-                                                    <div class="tab-content">
-                                                        <div class="row">
-                                                            <div class="col-md-6">
-                                                                <div class="form-group" style="text-align: center;">
-                                                                    <label for="category">Category</label>
-                                                                    <p><span class="badge" id="category" style="font-weight: bold; border: 1px solid rgb(209, 103, 103); background-color: transparent; color: rgb(209, 103, 103); "></span></p>
-                                                                </div>
-                                                            </div>
-                                                            <div class="col-md-6">
-                                                                <div class="form-group" style="text-align: center;">
-                                                                    <label for="tool">Tool</label>
-                                                                    <p><span class="badge" id="tool" style="font-weight: bold; border: 1px solid rgb(209, 103, 103); background-color: transparent; color: rgb(209, 103, 103); "></span></p>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                        <div class="row">
-                                                            <div class="col-md-12">
-                                                                <div class="form-group" style="text-align: center;">
-                                                                    <label for="information">Information</label>
-                                                                    <p id="information"></p>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                        <div class="row">
-                                                            <div class="col-md-12">
-                                                                <div class="form-group" id="command_div">
-                                                                    <label for="code">Command</label>
-                                                                    <pre><code class="language-bash" id="code" style="white-space: pre-wrap;"></code></pre>
-                                                                    <div class="center-box" id="CopyDiv">
-                                                                        <button id="copyBtn" class="btn btn-primary" onclick="copy()">Copy command</button>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <!-- End Modal in full screen -->
-                                <div class="table-responsive">
-                                    <div id="add-row_wrapper" class="dataTables_wrapper container-fluid dt-bootstrap4">
-                                        <div class="row">
-                                            <div class="col-sm-12">
-                                                <table id="add-row"
-                                                    class="display table table-striped table-hover dataTable"
-                                                    role="grid" aria-describedby="add-row_info">
-                                                    <thead>
-                                                        <tr role="row">
-                                                            <th>Category</th>
-                                                            <th>Tool</th>
-                                                            <th>Information</th>
-                                                            <th>Command</th>
-                                                            <th>Action</th>
-                                                        </tr>
-                                                    </thead>
-                                                    <tbody>
-                                                    </tbody>
-                                                </table>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+  <dialog class="modal modal-lg" id="command-dialog" aria-labelledby="cmd-title">
+    <div class="modal-header">
+      <div class="cluster" id="cmd-meta"></div>
+      <div class="actions">
+        <button type="button" class="btn btn-ghost btn-icon" data-dialog-close aria-label="Close" data-i18n-attr="aria-label:common.close"><i data-icon="x"></i></button>
+      </div>
+    </div>
+    <div class="modal-body stack">
+      <div>
+        <h2 id="cmd-title" style="font-size: 18px;"></h2>
+        <a id="cmd-link" class="small" target="_blank" rel="noopener noreferrer" style="display: inline-flex; gap: 6px; align-items: center; margin-top: 6px;" hidden>
+          <i data-icon="external" class="icon-sm"></i><span></span>
+        </a>
+      </div>
+      <div id="cmd-params-wrap" class="stack-sm">
+        <div class="label" data-i18n="commands.parameters">Parameters</div>
+        <div class="param-grid" id="cmd-params"></div>
+      </div>
+      <div class="stack-sm">
+        <div class="label" data-i18n="commands.command">Command</div>
+        <pre class="code" id="cmd-code"></pre>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <span class="small faint" style="margin-right: auto; align-self: center;" data-i18n-html="commands.ctrlEnter"><kbd>Ctrl</kbd> + <kbd>Enter</kbd> to copy</span>
+      <button type="button" class="btn" id="cmd-clear"><i data-icon="reset"></i><span data-i18n="commands.clearValues">Clear values</span></button>
+      <button type="button" class="btn btn-primary" id="cmd-copy"><i data-icon="copy"></i><span data-i18n="commands.copyCommand">Copy command</span></button>
+    </div>
+  </dialog>
 
-                        <!-- End Custom template -->
-                    </div>
-                    <!--   Core JS Files   -->
-                    <script src="./assets/js/core/jquery.3.2.1.min.js"></script>
-                    <script src="./assets/js/core/popper.min.js"></script>
-                    <script src="./assets/js/core/bootstrap.min.js"></script>
-
-                    <!-- highlight -->
-                    <script src="./assets/highlight/highlight.min.js"></script>
-
-                    <!-- jQuery UI -->
-                    <script src="./assets/js/plugin/jquery-ui-1.12.1.custom/jquery-ui.min.js"></script>
-                    <script src="./assets/js/plugin/jquery-ui-touch-punch/jquery.ui.touch-punch.min.js"></script>
-
-                    <!-- jQuery Scrollbar -->
-                    <script src="./assets/js/plugin/jquery-scrollbar/jquery.scrollbar.min.js"></script>
-
-                    <!-- jQuery Sparkline -->
-                    <script src="./assets/js/plugin/jquery.sparkline/jquery.sparkline.min.js"></script>
-
-                    <!-- Chart Circle -->
-                    <script src="./assets/js/plugin/chart-circle/circles.min.js"></script>
-
-                    <!-- Datatables -->
-                    <script src="./assets/js/plugin/datatables/datatables.min.js"></script>
-
-                    <!-- Bootstrap Notify -->
-                    <script src="./assets/js/plugin/bootstrap-notify/bootstrap-notify.min.js"></script>
-
-                    <!-- jQuery Vector Maps -->
-                    <script src="./assets/js/plugin/jqvmap/jquery.vmap.min.js"></script>
-                    <script src="./assets/js/plugin/jqvmap/maps/jquery.vmap.world.js"></script>
-
-                    <!-- Sweet Alert -->
-                    <script src="./assets/js/plugin/sweetalert/sweetalert.min.js"></script>
-
-                    <!-- Atlantis JS -->
-                    <script src="./assets/js/atlantis.min.js"></script>
-
-                    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r121/three.min.js"></script>
-                    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.halo.min.js"></script>
-
-                    <!-- Init to check the space required -->
-                    <script src="./assets/js/init.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/cheatSheet.js"></script>
+  <script src="assets/js/commands.js"></script>
 </body>
 </html>

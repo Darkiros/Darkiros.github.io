@@ -1,391 +1,101 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta charset="utf-8">
-    <title>Pentest Helper - Vulnerability Sheet Generator</title>
-    <meta content="width=device-width, initial-scale=1.0, shrink-to-fit=no" name="viewport" />
-    <link rel="icon" href="./assets/images/icon.ico" type="image/x-icon" />
-    <script async defer src="https://buttons.github.io/buttons.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title data-i18n="sheet.docTitle">Vulnerability sheet · Pentest Helper</title>
+  <meta name="description" content="Write a vulnerability sheet with live preview and CVSS 3.1 scoring, export it as an image or JSON.">
+  <link rel="icon" href="assets/images/icon.ico">
+  <script>(function () { try { var t = localStorage.getItem('ph-theme'); if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.setAttribute('data-theme', t); } catch (e) {} })();</script>
+  <script src="assets/js/i18n.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
 
-    <!-- External libraries -->
-    <script src="https://cdn.jsdelivr.net/gh/cvssjs/cvssjs/cvss.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.2.1/dist/chart.umd.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.17.1/moment.min.js"></script>
-    <script src="./assets/js/html2canvas.min.js"></script>
+<body data-page="sheet">
+  <div class="app">
+    <aside class="sidebar" id="sidebar" data-i18n-attr="aria-label:shell.mainNav" aria-label="Main navigation"></aside>
+    <div class="sidebar-backdrop" data-nav-close></div>
 
-    <!-- Notify -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/simple-notify@0.5.5/dist/simple-notify.min.css" />
-    <script src="https://cdn.jsdelivr.net/npm/simple-notify@0.5.5/dist/simple-notify.min.js"></script>
+    <div class="main">
+      <header class="topbar" id="topbar"></header>
 
-    <!-- Fonts and icons -->
-    <script src="./assets/js/plugin/webfont/webfont.min.js"></script>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
-    
-    <script>
-        WebFont.load({
-            google: { families: ["Lato:300,400,700,900"] },
-            custom: {
-                families: [
-                    "Flaticon",
-                    "Font Awesome 5 Solid",
-                    "Font Awesome 5 Regular",
-                    "Font Awesome 5 Brands",
-                    "simple-line-icons",
-                ],
-                urls: ["./assets/css/fonts.min.css"],
-            },
-            active: function () {
-                sessionStorage.fonts = true;
-            },
-        });
-    </script>
-
-    <!-- CSS Files -->
-    <link rel="stylesheet" href="./assets/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="./assets/css/atlantis.min.css" />
-    <link rel="stylesheet" type="text/css" media="all" href="https://cdn.jsdelivr.net/gh/cvssjs/cvssjs/cvss.css" />
-    <link rel="stylesheet" href="./assets/css/toggle.css" />
-    <link rel="stylesheet" href="./assets/css/generateur_vuln.css" />
-
-</head><body data-background-color="dark">
-    <div class="wrapper">
-        <div class="main-header">
-            <!-- Logo Header -->
-            <div class="logo-header" data-background-color="dark2">
-                <a href="./index.html" class="logo">
-                    <img src="./assets/images/logo.png" alt="navbar brand" class="navbar-brand" width="70px" />
-                </a>
-                <button class="navbar-toggler sidenav-toggler ml-auto" type="button" data-toggle="collapse"
-                    data-target="collapse" aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon">
-                        <i class="icon-menu"></i>
-                    </span>
-                </button>
-                <button class="topbar-toggler more">
-                    <i class="icon-options-vertical"></i>
-                </button>
-                <div class="nav-toggle">
-                    <button class="btn btn-toggle toggle-sidebar">
-                        <i class="icon-menu"></i>
-                    </button>
-                </div>
-            </div>
-            <!-- End Logo Header -->
-
-            <!-- Navbar Header -->
-            <nav class="navbar navbar-header navbar-expand-lg" data-background-color="dark">
-                <div class="container-fluid">
-                    <div style="margin-left: auto; color: white;">
-                        <h2 class="text-center">Vulnerability Sheet Generator</h2>
-                    </div>
-
-                    <ul class="navbar-nav topbar-nav ml-md-auto align-items-center">
-                        <li class="nav-item hidden-caret">
-                            <a class="github-button" href="https://github.com/Darkiros/Darkiros.github.io" data-color-scheme="no-preference: dark; light: light; dark: dark;" data-show-count="true" data-icon="octicon-star" data-size="large" aria-label="Star Darkiros/Darkiros.github.io on GitHub">
-                              Star
-                            </a>
-                        </li>
-                        <li class="nav-item dropdown hidden-caret">
-                            <a class="dropdown-toggle profile-pic" data-toggle="dropdown" href="#"
-                                aria-expanded="false">
-                                <div class="avatar-sm">
-                                    <img src="./assets/images/Darkiros.jpg" alt="..."
-                                        class="avatar-img rounded-circle" />
-                                </div>
-                            </a>
-                            <ul class="dropdown-menu dropdown-user animated fadeIn">
-                                <div class="dropdown-user-scroll scrollbar-outer">
-                                    <li>
-                                        <div class="user-box">
-                                            <div class="avatar-lg ml-auto mr-auto">
-                                                <img src="./assets/images/Darkiros.jpg" alt="image profile"
-                                                    class="avatar-img rounded" />
-                                            </div>
-                                        </div>
-                                    </li>
-                                    <li>
-                                        <div class="dropdown-divider"></div>
-                                        <a class="dropdown-item" href="https://github.com/Darkiros" target="_blank"
-                                            rel="noopener noreferrer">
-                                            <div class="avatar-sm ml-auto mr-auto">
-                                                <img src="./assets/images/github.png" alt="Github Darkiros"
-                                                    class="avatar-img rounded-circle">
-                                            </div>
-                                        </a>
-                                        <p class="text-center dropdown-header">Made by Darkiros</p>
-                                    </li>
-                                </div>
-                            </ul>
-                        </li>
-                    </ul>
-                </div>
-            </nav>
-            <!-- End Navbar -->
+      <main class="content">
+        <div class="page-header">
+          <div>
+            <h1 data-i18n="nav.sheet">Vulnerability sheet</h1>
+            <p data-i18n="sheet.lead">Write a finding and get a report-ready sheet. Your draft is saved automatically in this browser.</p>
+          </div>
+          <div class="actions">
+            <button type="button" class="btn" id="import"><i data-icon="upload"></i><span data-i18n="common.importJson">Import JSON</span></button>
+            <button type="button" class="btn" id="export"><i data-icon="download"></i><span data-i18n="common.exportJson">Export JSON</span></button>
+            <button type="button" class="btn btn-ghost" id="clear"><i data-icon="trash"></i><span data-i18n="common.clear">Clear</span></button>
+          </div>
         </div>
 
-        <div class="sidebar sidebar-style-2" data-background-color="dark2">
-            <div class="sidebar-wrapper scrollbar scrollbar-inner">
-                <div class="sidebar-content">
-                    <ul class="nav nav-primary">
-                        <li class="nav-item">
-                            <a href="./index.html">
-                                <i class="fas fa-home"></i>
-                                <p>Home</p>
-                            </a>
-                        </li>
-                        <li class="nav-section">
-                            <span class="sidebar-mini-icon">
-                                <i class="fa fa-ellipsis-h"></i>
-                            </span>
-                        </li>
-                        <li class="nav-item">
-                            <a data-toggle="collapse" href="#sheet">
-                              <i class="fas fa-book"></i>
-                              <p>Cheat sheet</p>
-                              <span class="caret"></span>
-                            </a>
-                            <div class="collapse" id="sheet">
-                              <ul class="nav nav-collapse ">
-                                <li>
-                                  <a href="./commands.html">
-                                    <span class="sub-item">Command list</span>
-                                  </a>
-                                </li>
-                              </ul>
-                            </div>
-                        </li>
-                        <li class="nav-item active submenu">
-                            <a data-toggle="collapse" href="#rapports" aria-expanded="true">
-                                <i class="fas fa-wrench"></i>
-                                <p>Tools</p>
-                                <span class="caret"></span>
-                            </a>
-                            <div class="collapse show" id="rapports">
-                                <ul class="nav nav-collapse">
-                                    <li>
-                                        <a href="./calculatrice.html">
-                                            <span class="sub-item">CVSS 3.1 calculator</span>
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <a href="./graphs.html">
-                                            <span class="sub-item">Graphs generator</span>
-                                        </a>
-                                    </li>
-                                    <li class="active">
-                                        <a href="./generateur_vuln.html">
-                                            <span class="sub-item">Vulnerability sheet generator</span>
-                                        </a>
-                                    </li>
-                                </ul>
-                            </div>
-                        </li>
-                        <li class="nav-item">
-                            <a data-toggle="collapse" href="#project">
-                                <i class="fas fa-list"></i>
-                                <p>Pentest report</p>
-                                <span class="caret"></span>
-                            </a>
-                            <div class="collapse" id="project">
-                                <ul class="nav nav-collapse ">
-                                    <li>
-                                        <a href="./project.html">
-                                            <span class="sub-item">Project</span>
-                                        </a>
-                                    </li>
-                                </ul>
-                            </div>
-                        </li>
-                    </ul>
-                </div>
+        <div class="split">
+          <section class="card">
+            <div class="card-header"><h2><i data-icon="edit"></i><span data-i18n="vuln.details">Details</span></h2></div>
+            <div class="card-body stack">
+              <div class="field">
+                <label for="name" data-i18n="vuln.name">Vulnerability name</label>
+                <input type="text" id="name" class="input" placeholder="e.g. Stored XSS in the comment form" data-i18n-attr="placeholder:vuln.namePh" autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="description" data-i18n="vuln.description">Description</label>
+                <textarea id="description" class="textarea" rows="4" placeholder="Describe the vulnerability…" data-i18n-attr="placeholder:vuln.descriptionPh"></textarea>
+              </div>
+              <div class="field">
+                <label for="step" data-i18n="vuln.steps">Steps to reproduce</label>
+                <textarea id="step" class="textarea" rows="4" placeholder="1. Log in as …&#10;2. Send the request …" data-i18n-attr="placeholder:vuln.stepsPh"></textarea>
+              </div>
+              <div class="field">
+                <label for="impacts" data-i18n="vuln.impact">Impact</label>
+                <textarea id="impacts" class="textarea" rows="3" placeholder="What can an attacker achieve?" data-i18n-attr="placeholder:vuln.impactPh"></textarea>
+              </div>
+              <div class="field">
+                <span class="label" data-i18n="vuln.cvss">CVSS 3.1 metrics</span>
+                <div id="cvssboard"></div>
+              </div>
+              <div class="field">
+                <label for="recommandation" data-i18n="vuln.reco">Recommendations</label>
+                <textarea id="recommandation" class="textarea" rows="3" placeholder="How to fix it…" data-i18n-attr="placeholder:vuln.recoPh"></textarea>
+              </div>
             </div>
-        </div>
-        <!-- End Sidebar -->
+          </section>
 
-        <div class="main-panel" style="margin-top: 6em;">
-            <div class="page-inner">
-                <!-- Header Section -->
-                <div class="row justify-content-center mb-5">
-                    <div class="col-lg-10 text-center">
-                        <div class="hero-section">
-                            <div class="hero-icon mb-3">
-                                <i class="fas fa-file-alt fa-4x text-danger"></i>
-                            </div>
-                            <h1 class="display-5 text-white font-weight-bold mb-3">Vulnerability Sheet Generator</h1>
-                            <p class="lead text-white-50 mb-4">Create comprehensive vulnerability documentation with CVSS scoring and professional reports</p>
-                        </div>
-                    </div>
+          <section class="card sticky">
+            <div class="card-header">
+              <h2><i data-icon="eye"></i><span data-i18n="sheet.preview">Preview</span></h2>
+              <div class="actions">
+                <div class="segmented" role="radiogroup" aria-label="Sheet language" title="Sheet language" data-i18n-attr="aria-label:sheet.lang;title:sheet.lang">
+                  <input type="radio" name="lang" id="lang-en" value="EN" checked><label for="lang-en">EN</label>
+                  <input type="radio" name="lang" id="lang-fr" value="FR"><label for="lang-fr">FR</label>
                 </div>
-
-                <div class="row">
-                    <!-- Vulnerability Input Form -->
-                    <div class="col-md-6">
-                        <div class="glass-card">
-                            <h3 class="text-white mb-4">
-                                <i class="fas fa-edit mr-2"></i>Vulnerability Details
-                            </h3>
-                            <div class="vulnerability-form mb-3">
-                                <div class="form-group">
-                                    <label for="name">Vulnerability Name</label>
-                                    <input type="text" id="name" class="form-control" placeholder="Enter vulnerability name" onkeyup="fill_vuln()"/>
-                                </div>
-                                
-                                <div class="form-group">
-                                    <label for="description">Description</label>
-                                    <textarea id="description" class="form-control" rows="5" placeholder="Describe the vulnerability..."
-                                        oninput='this.style.height = "";this.style.height = this.scrollHeight + "px"'></textarea>
-                                </div>
-                                
-                                <div class="form-group">
-                                    <label for="step">Steps to Reproduce</label>
-                                    <textarea id="step" class="form-control" rows="5" placeholder="Detail the reproduction steps..."
-                                        oninput='this.style.height = "";this.style.height = this.scrollHeight + "px"'></textarea>
-                                </div>
-                                
-                                <div class="form-group">
-                                    <label for="impacts">Impact</label>
-                                    <textarea id="impacts" class="form-control" rows="3" placeholder="Describe the impact..."
-                                        oninput='this.style.height = "";this.style.height = this.scrollHeight + "px"'></textarea>
-                                </div>
-                            </div>
-                            
-                            <!-- CVSS Scoring Section -->
-                            <h4 class="text-white mb-3">
-                                <i class="fas fa-calculator mr-2"></i>CVSS 3.1 Scoring
-                            </h4>
-                            <div id="cvssboard" ></div>
-                            <div class="form-group">
-                                    <label for="recommandation">Recommendations</label>
-                                    <textarea id="recommandation" class="form-control" rows="3" placeholder="Provide recommendations..."
-                                        oninput='this.style.height = "";this.style.height = this.scrollHeight + "px"'></textarea>
-                                </div>
-                            
-                            <!-- Language Toggle -->
-                            <div class="text-center mt-3">
-                                <div class="d-inline-flex align-items-center">
-                                    <span class="text-white mr-2">EN</span>
-                                    <input type="checkbox" id="switch" onclick="change_language()"/>
-                                    <label class="switch mx-2" for="switch">Toggle</label>
-                                    <span class="text-white ml-2">FR</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <!-- Vulnerability Preview -->
-                    <div class="col-md-6">
-                        <div class="glass-card">
-                            <h3 class="text-white mb-4">
-                                <i class="fas fa-eye mr-2"></i>Preview
-                            </h3>
-                            <div class="vulnerability-preview" id="fiche">
-                                <h2 class="text-primary text-uppercase mb-3" id="vuln_name">Vulnerability Name</h2>
-                                
-                                <h5 class="text-primary text-uppercase mb-2" id="description_title">Description:</h5>
-                                <p class="text-white-50 mb-3" id="vuln_description">Enter a description above to see the preview</p>
-                                
-                                <h5 class="text-primary text-uppercase mb-2" id="step_title">Steps to Reproduce:</h5>
-                                <p class="text-white-50 mb-3" id="vuln_step">Enter steps above to see the preview</p>
-                                
-                                <h5 class="text-primary text-uppercase mb-2" id="impact_title">Impact:</h5>
-                                <p class="text-white-50 mb-3" id="vuln_impacts">Enter impact above to see the preview</p>
-                                
-                                <h5 class="text-primary text-uppercase mb-2" id="evaluation_title">Risk Evaluation:</h5>
-                                <div class="table-responsive mb-3" id="metrics">
-                                    <table class="table" id="metricsTable">
-                                        <tr>
-                                            <th id="exploitability_table">Exploitability</th>
-                                            <th id="impact_table">Impact</th>
-                                            <th id="risk_table">Risk</th>
-                                        </tr>
-                                        <tr>
-                                            <td id="exploitability">0</td>
-                                            <td id="impact">0</td>
-                                            <td id="risk">0</td>
-                                        </tr>
-                                    </table>
-                                </div>
-                                
-                                <h5 class="text-primary text-uppercase mb-2" id="cvss_title">CVSS 3.1 Evaluation:</h5>
-                                <div class="chart-container mb-3">
-                                    <div id="chartjs-radar" class="d-flex justify-content-center align-items-center">
-                                        <canvas id="canvas"></canvas>
-                                    </div>
-                                </div>
-                                
-                                <h5 class="text-primary text-uppercase mb-2" id="recommandation_title">Recommendations:</h5>
-                                <p class="text-white-50 mb-3" id="vuln_recommandation">Enter recommendations above to see the preview</p>
-                            </div>
-                            
-                            <!-- Action Buttons -->
-                            <div class="action-buttons">
-                                <button class="btn btn-glass" onclick="download('fiche')">
-                                    <i class="fas fa-download mr-2"></i>Download PNG
-                                </button>
-                                <button class="btn btn-glass" onclick="copy('fiche')">
-                                    <i class="fas fa-copy mr-2"></i>Copy to Clipboard
-                                </button>
-                            </div>
-                            
-                            <div class="action-buttons mt-2">
-                                <button class="btn btn-glass" onclick="exporter()">
-                                    <i class="fas fa-upload mr-2"></i>Export Data
-                                </button>
-                                <button class="btn btn-glass" onclick="importer()">
-                                    <i class="fas fa-download mr-2"></i>Import Data
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+              </div>
             </div>
+            <div class="card-body">
+              <div id="fiche"></div>
+            </div>
+            <div class="card-footer">
+              <button type="button" class="btn" id="copy-image"><i data-icon="copy"></i><span data-i18n="sheet.copyImage">Copy image</span></button>
+              <button type="button" class="btn btn-primary" id="download"><i data-icon="download"></i><span data-i18n="sheet.downloadPng">Download PNG</span></button>
+            </div>
+          </section>
         </div>
-
-    <!-- End Custom template -->
+      </main>
     </div>
-    
-    <!--   Core JS Files   -->
-    <script src="./assets/js/core/jquery.3.2.1.min.js"></script>
-    <script src="./assets/js/core/popper.min.js"></script>
-    <script src="./assets/js/core/bootstrap.min.js"></script>
+  </div>
 
-    <!-- jQuery UI -->
-    <script src="./assets/js/plugin/jquery-ui-1.12.1.custom/jquery-ui.min.js"></script>
-    <script src="./assets/js/plugin/jquery-ui-touch-punch/jquery.ui.touch-punch.min.js"></script>
-
-    <!-- jQuery Scrollbar -->
-    <script src="./assets/js/plugin/jquery-scrollbar/jquery.scrollbar.min.js"></script>
-
-    <!-- jQuery Sparkline -->
-    <script src="./assets/js/plugin/jquery.sparkline/jquery.sparkline.min.js"></script>
-
-    <!-- Chart Circle -->
-    <script src="./assets/js/plugin/chart-circle/circles.min.js"></script>
-
-    <!-- Datatables -->
-    <script src="./assets/js/plugin/datatables/datatables.min.js"></script>
-
-    <!-- Bootstrap Notify -->
-    <script src="./assets/js/plugin/bootstrap-notify/bootstrap-notify.min.js"></script>
-
-    <!-- jQuery Vector Maps -->
-    <script src="./assets/js/plugin/jqvmap/jquery.vmap.min.js"></script>
-    <script src="./assets/js/plugin/jqvmap/maps/jquery.vmap.world.js"></script>
-
-    <!-- Sweet Alert -->
-    <script src="./assets/js/plugin/sweetalert/sweetalert.min.js"></script>
-
-    <!-- Atlantis JS -->
-    <script src="./assets/js/atlantis.min.js"></script>
-
-    <!-- Init to check the space required -->
-    <script src="./assets/js/init.js"></script>
-
-    <!-- Vulnerability generator functionality -->
-    <script src="./assets/js/generateur_vuln.js"></script>
-
+  <script src="assets/js/app.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="assets/js/html2canvas.min.js"></script>
+  <script src="assets/js/vendor/cvss.js"></script>
+  <script src="assets/js/cvss-risk.js"></script>
+  <script src="assets/js/sheet.js"></script>
+  <script src="assets/js/generateur_vuln.js"></script>
 </body>
 </html>
